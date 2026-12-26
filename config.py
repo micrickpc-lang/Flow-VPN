@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+
 @dataclass(frozen=True)
 class Config:
     bot_token: str = os.getenv("BOT_TOKEN", "")
@@ -19,5 +20,6 @@ class Config:
     yookassa_secret: str = os.getenv("YOOKASSA_SECRET_KEY", "")
     payment_return_url: str = os.getenv("PAYMENT_RETURN_URL", "https://t.me")
     poll_seconds: int = int(os.getenv("PAYMENT_POLL_SECONDS", "30"))
+
 
 config = Config()
